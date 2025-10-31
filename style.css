@@ -1,0 +1,246 @@
+body{
+background-color:coral;
+margin: 0;
+padding: 0;
+}
+
+nav {
+    background-color: gray;
+    padding: 2em 0; /* verticale ruimte binnen de nav */
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 2em; /* ruimte tussen links, veel realistischer dan 15em */
+    margin: 0; /* verwijdert standaard marge van ul */
+    padding: 0; /* verwijdert de 2em padding die nu de ruimte bovenaan veroorzaakt */
+}
+
+nav a{
+   display:inline-block ;
+    background-color: bisque;
+    text-decoration: none;
+    border: 0.2em solid black;
+    padding: 1em;
+    border-radius: 1em;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    color: black;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+nav a:hover {
+    background-color: #e38c22; /* licht oranje */
+    transform: scale(1.2);       /* knop wordt 1,2x groter */
+    
+}
+
+
+
+h1{
+    text-align: center;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: 5em;  
+}
+
+h2{
+     text-align: center;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: 2.5em; 
+    color: gray; 
+}  
+
+
+main img:first-of-type {
+    max-width: 50%;      /* grootte aanpassen */
+    display: block;      /* nodig om margin auto te laten werken */
+    margin: 0 auto;      /* horizontaal centreren */
+}
+
+/* Alleen voor de homepagina (index.html) */
+main > section img {
+  display: block;          /* Zorgt dat ze onder elkaar staan */
+  margin: 1.5em auto;      /* Centreert elke afbeelding horizontaal */
+  max-width: 50%;          /* Beperk de breedte van de afbeeldingen */
+  height: auto;            /* Behoudt de verhoudingen */
+  border-radius: 1em;      /* Mooie afgeronde hoeken */
+  border: solid 0.2em black;
+}
+
+main > section > img + p {
+    text-align: center;
+    max-width: 50em;
+    margin: 0 auto 2em auto;
+    font-size: 1.3em;
+    line-height: 1.6;
+    font-style: italic;
+}
+
+
+/* Algemene layout voor elke aflevering */
+section article {
+  display: grid;
+  grid-template-columns: 150px 1fr auto;
+  align-items: start;
+  gap: 1em;
+  padding: 1.5em;
+  margin-bottom: 1em;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: grey;
+  position: relative;
+}
+
+section article {
+  width: 100%;         
+  max-width: 700px;    
+  margin: 1.5em auto; 
+}
+
+/* 1️⃣ Afleveringstitel (in header) */
+section article > header:nth-child(1) {
+  grid-column: 1 / -1;
+}
+section article > header h3 {
+  margin: 0;
+  font-size: 2em;
+  color: black;
+  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+}
+
+section article > img:nth-child(2) {
+  width: 100%;        
+  max-width: 250px;   
+  height: auto;       
+  border: solid coral 0.2em;
+}
+
+section article > h4:nth-child(3),
+section article > p:nth-child(4) {
+  grid-column: 2;
+  grid-row: 2; /* 👈 titel en beschrijving delen nu dezelfde rij */
+}
+
+section article > h4:nth-child(3) {
+  font-size: 2em;
+  color: white;
+  margin: 0 0 0.05em 0;  
+}
+
+section article > p:nth-child(4) {
+  font-size: 0.95em;
+  line-height: 1.5;
+  color: black;
+  margin: 3em 0 0 0; /* 👈 beetje ruimte boven de beschrijving */              
+}
+
+section article > a:nth-child(5) {
+  grid-column: 1 / 1;    /* plaatst de link in de middelste kolom */
+  justify-self: center;   /* centreert de link horizontaal */
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  background-color: #e38c22;
+  padding: 0.5em;
+  border: solid 0.1em black;
+}
+
+section article > a:nth-child(5):hover {
+  color: black;
+  transform: scale(1.1);  /* maakt de link 10% groter bij hover */
+}
+
+/* 6️⃣ Tijdsduur (laatste p) */
+section article > p:nth-child(6) {
+  position: absolute;      
+  bottom: 1em;            
+  right: 1em;             
+  color: white;
+  font-size: 1.5em;
+}
+
+/* Alleen de “Wij zijn…” paragraaf op deze pagina */
+main > section:first-of-type > p:first-of-type {
+    text-align: center;   /* Tekst centreren */
+    max-width: 50em;      /* Optioneel: tekst niet te breed */
+    margin: 0 auto;       /* Horizontaal centreren */
+    font-size: 1.3em;     /* Iets grotere tekst */
+    line-height: 1.6;     /* Betere leesbaarheid */
+    font-style: italic;
+
+}
+
+main > section:nth-of-type(1) p {
+  max-width: 60em;           /* beperkt de breedte van de tekst voor betere leesbaarheid */
+}
+
+main > section:nth-of-type(2) > header > h3 {
+  text-align: center;
+  font-size: 2em; /* maak groter */
+  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  color: black;
+  margin-bottom: 0.5em;
+}
+
+/* Alleen deze section op deze pagina */
+main > section:nth-of-type(2) article {
+  display: grid;
+  grid-template-columns: 200px 1fr; /* afbeelding links, tekst rechts */
+  gap: 1em; /* ruimte tussen afbeelding en tekstblok */
+  align-items: start;
+}
+
+/* Afbeelding */
+main > section:nth-of-type(2) article img {
+  grid-column: 1;
+  grid-row: 1 / span 2; /* afbeelding beslaat beide rijen zodat naam en tekst eronder netjes uitlijnen */
+  border: solid white;
+}
+
+/* Alleen de namen van de teamleden op de Over ons pagina */
+main > section:nth-of-type(2) article h4 {
+  font-size: 1.5em; /* maak de namen groter */
+  margin: 0 0 0.2em 0; /* kleine ruimte onder de naam */
+  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  color: white;
+}
+
+
+/* Beschrijving onder de naam */
+main > section:nth-of-type(2) article p {
+  margin: 0;  /* direct onder naam */
+  grid-column: 2;
+  grid-row: 2;  /* tweede rij in tweede kolom */
+}
+
+
+
+
+
+footer {
+    display: flex;
+    justify-content: space-between; /* linker en rechter tekst */
+    align-items: center;           /* verticale uitlijning */
+    background-color: black;
+    color: white;
+    padding: 1em 2em;              /* ruimte van de randen */
+}
+
+footer > p {
+    margin: 0;                      /* standaardmarge weg */
+}
+
+footer > a img {
+    max-height: 10em;               /* maak logo groter */
+    width: auto;
+    height: auto;
+    justify-content: center;
+}
+
+footer p, footer a {
+    color: white;                   /* tekst en links wit */
+    text-decoration: none;          /* geen onderstreping */
+}
+
+
